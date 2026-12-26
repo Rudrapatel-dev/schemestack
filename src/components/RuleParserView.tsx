@@ -42,7 +42,7 @@ export function RuleParserView({ profile, ownedDocs, customOpportunities, onAddC
       <div className="hero-strip">
         <div>
           <h1>Circular Text &rarr; Instant Eligibility Check</h1>
-          <p>Paste any messy scholarship notice or government circular paragraph. Our zero-API local parser extracts income caps, marks cutoffs, state/gender/category rules, deadlines, and required documents with exact quote citations.</p>
+          <p>Paste any scholarship notice or government circular paragraph. SchemeStack extracts income caps, marks cutoffs, state/gender/category rules, deadlines, and required documents with exact quote citations.</p>
         </div>
         <button type="button" className="btn" onClick={() => setRawText(SAMPLE_CIRCULAR)}>Load sample circular</button>
       </div>
@@ -57,7 +57,7 @@ export function RuleParserView({ profile, ownedDocs, customOpportunities, onAddC
             <input id="parser-url" type="text" value={officialUrl} onChange={(e) => setOfficialUrl(e.target.value)} placeholder="https://..." />
           </div>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Runs 100% locally in your browser (zero API key).</span>
+            <span style={{ fontSize: 12, color: 'var(--ink-muted)' }}>Processed locally in your browser — nothing leaves your device.</span>
             <button type="button" className="btn btn-primary" disabled={draft.extractedRules.length === 0} onClick={handleSave}><Plus size={14} />Add to My Match &amp; Calendar</button>
           </div>
           {justAdded && <div className="callout callout-indigo" style={{ marginTop: 12, marginBottom: 0 }}><CheckCircle2 size={16} style={{ flexShrink: 0, marginTop: 1 }} /><span>Added <strong>{justAdded}</strong> locally. Check <strong>Match</strong>, <strong>Document Plan</strong>, or <strong>Calendar</strong>!</span></div>}

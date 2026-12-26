@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronUp, SlidersHorizontal } from 'lucide-react';
-import { DEMO_PERSONAS } from '../data/personas.js';
+import { PROFILE_PRESETS } from '../data/personas.js';
 import type { BranchGroup, CollegeType, DegreeLevel, DocumentId, Gender, IndianState, SocialCategory, SpecialCondition, StudentProfile } from '../types/domain.js';
 
 interface ProfileBarProps {
@@ -39,10 +39,35 @@ export function ProfileBar({ profile, activePersonaId, onChange, onSelectPersona
   return (
     <section className="panel profile-panel" aria-label="Student profile">
       <div className="persona-row">
-        <span className="persona-label">Instant Demo Profiles:</span>
-        {DEMO_PERSONAS.map((p) => (
+        <span className="persona-label">Quick Presets:</span>
+        {PROFILE_PRESETS.map((p) => (
           <button key={p.id} type="button" className={`persona-chip ${activePersonaId === p.id ? 'active' : ''}`} onClick={() => onSelectPersona(p.id, p.profile, p.ownedDocs)} title={p.subtitle}>{p.name}</button>
         ))}
+        <button
+          type="button"
+          className="persona-chip"
+          onClick={() =>
+            onChange({
+              state: 'OTHER',
+              degree: 'ug',
+              branch: 'cse_it',
+              year: 1,
+              collegeType: 'private',
+              aicteApproved: true,
+              hasEduEmail: false,
+              annualIncomeLakh: null,
+              prevMarksPercent: null,
+              gender: 'prefer_not',
+              socialCategory: 'general',
+              specialConditions: [],
+              hasAdmissionViaEntrance: false,
+              enrolledTopInstitution: false,
+            })
+          }
+          title="Clear example fields and enter your own details"
+        >
+          Clear &amp; enter mine
+        </button>
       </div>
       <div className="profile-grid">
         <div className="field">

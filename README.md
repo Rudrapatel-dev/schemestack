@@ -6,8 +6,9 @@
 
 1. **Deterministic Eligibility Engine (`src/engine/eligibility.ts`)** — Evaluates a structured rule AST against a student profile and returns **Eligible / Almost / Not Eligible** with source citations and a live JSON Rule Inspector.
 2. **Minimum-Effort Document Unlock Optimizer (`src/engine/optimizer.ts`)** — Greedy weighted set-cover optimizer damped by bureaucratic effort (`effortScore` 1–5) ranking which next document unlocks the most ₹ + perks, visualized as an SVG unlock curve.
-3. **Circular Text Rule Checker (`src/engine/parser.ts`)** — Zero-API heuristic parser converting pasted scholarship/scheme notices into structured eligibility rules with exact quote citations.
-4. **Link Health & Freshness Radar (`scripts/verify-links.mjs` + `.github/workflows/verify-links.yml`)** — Checks official portal URLs, redirects, latency, and SHA-256 content hashes; honestly labels bot/TLS-protected portals as `Protected`.
+3. **Homepage Document Upload & Application Summarizer (`src/components/DocUploadCard.tsx`, `src/engine/summarizer.ts`, `src/engine/documentReader.ts`)** — Lazy-loads `pdfjs-dist` strictly when a file is uploaded (keeping initial load light), reads `.pdf`/`.txt`/`.md`/`.html` fully inside the browser, and outputs only eligibility, amount, deadline, required docs (linked to your Document Wallet), how-to-apply steps, portal links, and fine-print warnings.
+4. **Circular Text Rule Checker (`src/engine/parser.ts`)** — Zero-API heuristic parser converting pasted scholarship/scheme notices into structured eligibility rules with exact quote citations.
+5. **Link Health & Freshness Radar (`scripts/verify-links.mjs` + `.github/workflows/verify-links.yml`)** — Checks official portal URLs, redirects, latency, and SHA-256 content hashes; honestly labels bot/TLS-protected portals as `Protected`.
 
 ## Commands
 ```bash
@@ -24,4 +25,4 @@ npm run verify:links # Live HTTP & SHA-256 content-hash check
 - [docs/pitch-deck.html](docs/pitch-deck.html) — 6-slide widescreen pitch deck (open in browser and press `Ctrl+P` → Save as PDF).
 
 ## Attribution & Disclaimer
-Built with `react`, `react-dom`, `lucide-react`, `vite`, and `typescript`. Fonts via Google Fonts (Inter, Plus Jakarta Sans, JetBrains Mono). Rules summarize publicly documented criteria from official portals (NSP, AICTE, UGC, state DBT portals, CSR foundations, and official student developer programs). Always confirm final dates and terms on the linked official portal.
+Built with `react`, `react-dom`, `lucide-react`, `pdfjs-dist`, `vite`, and `typescript`. Fonts via Google Fonts (Inter, Plus Jakarta Sans, JetBrains Mono). Rules summarize publicly documented criteria from official portals (NSP, AICTE, UGC, state DBT portals, CSR foundations, and official student developer programs). Always confirm final dates and terms on the linked official portal.

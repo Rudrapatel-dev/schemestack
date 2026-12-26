@@ -65,7 +65,7 @@ export function OpportunityDrawer({ result, ownedDocs, verification, onToggleDoc
             <h3>
               <span>Deterministic Eligibility Proof</span>
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => setShowAst((v) => !v)} style={{ textTransform: 'none', letterSpacing: 0 }}>
-                <Code2 size={13} />{showAst ? 'Hide rule JSON' : 'Inspect rule AST'}
+                <Code2 size={13} />{showAst ? 'Hide rule logic' : 'View raw rules'}
               </button>
             </h3>
             <div className="rule-list">
@@ -116,7 +116,7 @@ export function OpportunityDrawer({ result, ownedDocs, verification, onToggleDoc
                 <span className="mono">{opportunity.officialUrl}</span><TrustBadge record={verification} compact />
               </div>
               <div style={{ color: 'var(--ink-muted)', marginTop: 6 }}>
-                {verification ? `${verification.note} (Hash: ${verification.contentHash ?? 'n/a'} • Latency: ${verification.latencyMs ?? '—'}ms)` : 'Run `npm run verify:links`.'}
+                {verification ? `${verification.note} (Hash: ${verification.contentHash ?? 'n/a'} • Latency: ${verification.latencyMs ?? '—'}ms)` : 'Scheduled automated link verification pending.'}
               </div>
               <div style={{ color: 'var(--ink-muted)', marginTop: 4, fontSize: 11.5 }}>Rules last manually reviewed: {opportunity.lastReviewedByHuman}</div>
             </div>

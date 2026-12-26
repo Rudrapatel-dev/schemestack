@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ExternalLink, ShieldCheck, Terminal } from 'lucide-react';
+import { ExternalLink, ShieldCheck } from 'lucide-react';
 import type { Opportunity, VerificationSnapshot, VerificationStatus } from '../types/domain.js';
 import { TrustBadge } from './TrustBadge.js';
 
@@ -17,10 +17,10 @@ export function RadarView({ opportunities, snapshot }: RadarViewProps) {
   return (
     <div>
       <div className="hero-strip">
-        <div><h1>Verification &amp; Freshness Radar</h1><p>Every official link is checked by a real Node.js script and weekly GitHub Actions workflow recording HTTP status, redirects, latency, and SHA-256 content hashes.</p></div>
+        <div><h1>Verification &amp; Freshness Radar</h1><p>Every official link is checked automatically on a weekly schedule — tracking HTTP status, redirects, latency, and content changes so you never rely on dead portals.</p></div>
         <div style={{ fontSize: 12, color: 'var(--ink-muted)', textAlign: 'right' }}>
-          <div>Last run: <strong>{snapshot.generatedAt ? new Date(snapshot.generatedAt).toLocaleString('en-IN') : 'Not yet executed'}</strong></div>
-          <div className="mono">runner: {snapshot.runner}</div>
+          <div>Last checked: <strong>{snapshot.generatedAt ? new Date(snapshot.generatedAt).toLocaleString('en-IN') : 'Pending first check'}</strong></div>
+          <div style={{ fontSize: 11.5 }}>Automatic weekly monitoring</div>
         </div>
       </div>
       <div className="kpi-grid">
@@ -31,7 +31,7 @@ export function RadarView({ opportunities, snapshot }: RadarViewProps) {
       </div>
       <div className="callout callout-sky">
         <ShieldCheck size={18} style={{ flexShrink: 0, marginTop: 1 }} />
-        <div><strong>Honest verification methodology:</strong> Many Indian NIC/state portals and Cloudflare-backed sites restrict headless requests even when alive in browsers. Rather than faking green badges, SchemeStack labels them <strong>Protected Portal</strong>. Run locally via <code className="mono">npm run verify:links</code>.</div>
+        <div><strong>How we verify links honestly:</strong> Many Indian government and Cloudflare-protected portals block automated checks even when they work normally in a browser. Rather than showing a fake green badge, we label them <strong>Protected Portal</strong>.</div>
       </div>
       <div className="toolbar">
         <div className="seg-tabs" style={{ flexWrap: 'wrap' }}>
@@ -41,7 +41,6 @@ export function RadarView({ opportunities, snapshot }: RadarViewProps) {
             </button>
           ))}
         </div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--ink-secondary)', padding: '6px 10px', borderRadius: 8, background: 'var(--surface)', border: '1px solid var(--border)' }}><Terminal size={13} /><code className="mono">npm run verify:links</code></div>
       </div>
       <div className="panel">
         <div className="table-wrap">

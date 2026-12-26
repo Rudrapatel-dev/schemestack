@@ -16,6 +16,6 @@ export function TrustBadge({ record, compact }: TrustBadgeProps) {
   const { Icon } = config;
   const tooltip = record
     ? `${record.note}${record.checkedAt ? ` • Checked ${new Date(record.checkedAt).toLocaleDateString('en-IN')}` : ''}`
-    : 'Run `npm run verify:links` to populate live HTTP checks.';
+    : 'Scheduled link check pending.';
   return <span className={config.className} title={tooltip}><Icon size={12} />{config.label}</span>;
 }

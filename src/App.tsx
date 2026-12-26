@@ -23,6 +23,16 @@ import type { DocumentId, EligibilityResult, Opportunity, OpportunityCategory, S
 
 type AppTab = 'match' | 'plan' | 'parser' | 'calendar' | 'radar';
 
+const GROUP_LABELS: Record<string, string> = {
+  nsp_central_main: 'NSP Central Scholarships',
+  state_mahadbt: 'MahaDBT State Schemes',
+  state_ka_ssp: 'Karnataka SSP Schemes',
+  state_wb_svmcm: 'WB SVMCM',
+  state_up_scholarship: 'UP Scholarship',
+  state_ts_epass: 'Telangana TS ePASS',
+  state_gujarat_dg: 'Digital Gujarat',
+};
+
 const STORAGE_KEY = 'schemestack_state_v1';
 const verificationSnapshot = verificationJson as VerificationSnapshot;
 
@@ -127,7 +137,7 @@ export function App() {
             <button type="button" className={`nav-tab ${tab === 'calendar' ? 'active' : ''}`} onClick={() => setTab('calendar')}><Calendar size={15} />Calendar</button>
             <button type="button" className={`nav-tab ${tab === 'radar' ? 'active' : ''}`} onClick={() => setTab('radar')}><ShieldCheck size={15} />Link Radar{verifiedCount > 0 && <span className="nav-pill">{verifiedCount}</span>}</button>
           </nav>
-          <div className="topbar-meta"><span className="badge badge-slate">No login • Zero API key</span></div>
+          <div className="topbar-meta"><span className="badge badge-slate">100% private • Local only</span></div>
         </div>
       </header>
       <main className="container">
@@ -182,7 +192,7 @@ export function App() {
             {summary.exclusiveConflicts.length > 0 && (
               <div className="callout callout-amber">
                 <AlertTriangle size={16} style={{ flexShrink: 0, marginTop: 2 }} />
-                <div><strong>Smart non-stacking check:</strong> You match multiple scholarships inside {summary.exclusiveConflicts.map((c, idx) => <span key={c.group}>{idx > 0 ? ', ' : ''}<strong>{c.group}</strong> ({c.count} items — highest: {c.bestTitle} at {formatInrCompact(c.bestCashInr)}/yr)</span>)}. Our Realistic Cash Ceiling counts only the single highest award per group.</div>
+                <div><strong>Non-stackable scholarships detected:</strong> You qualify for multiple awards under {summary.exclusiveConflicts.map((c, idx) => <span key={c.group}>{idx > 0 ? ', ' : ''}<strong>{GROUP_LABELS[c.group] ?? c.group}</strong> ({c.count} items — highest single pick: {c.bestTitle} at {formatInrCompact(c.bestCashInr)}/yr)</span>)}. Realistic Cash Ceiling counts only the single highest award per group.</div>
               </div>
             )}
             <div id="matches-toolbar" className="toolbar">
@@ -257,8 +267,28 @@ export function App() {
       </main>
       <footer className="footer">
         <div className="footer-inner">
-          <div><strong>SchemeStack</strong> — Built for SyntaxHacks 2026. Client-side deterministic eligibility engine.</div>
-          <div>Confirm final scholarship rules &amp; deadlines on the linked official portal.</div>
+          <div><strong>SchemeStack</strong> — Built for Indian college &amp; engineering students. Your data stays strictly in your browser.</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+            <span>Always verify final deadlines &amp; rules on official portals.</span>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                if (!window.confirm('Clear your saved profile, document ticks, bookmarks, and custom notices from this browser?')) return;
+                try { localStorage.removeItem(STORAGE_KEY); } catch { /* ignore */ }
+                const first = DEMO_PERSONAS[0];
+                setProfile(first.profile);
+                setActivePersonaId(first.id);
+                setOwnedDocs(new Set(first.ownedDocs));
+                setSavedIds(new Set());
+                setCustomOpportunities([]);
+                setCategoryFilter('all');
+                setSearchQuery('');
+              }}
+            >
+              Reset my data
+            </button>
+          </div>
         </div>
       </footer>
       <OpportunityDrawer result={inspectedResult} ownedDocs={ownedDocs} verification={inspectedResult ? verificationSnapshot.records[inspectedResult.opportunity.id] : undefined} onToggleDoc={handleToggleDoc} onClose={() => setInspectedId(null)} />

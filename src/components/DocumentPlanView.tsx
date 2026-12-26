@@ -37,8 +37,8 @@ export function DocumentPlanView({ results, ownedDocs, onToggleDoc, onInspectByI
     <div>
       <div className="hero-strip">
         <div>
-          <h1>Document Unlock Optimizer</h1>
-          <p>Tick the documents you already have. Our greedy weighted set-cover engine ranks the exact next documents to unlock maximum ₹ scholarships &amp; free dev perks with least paperwork.</p>
+          <h1>Document Unlock Plan</h1>
+          <p>Tick the documents you already have. SchemeStack ranks the next documents that unlock the most scholarships and free student perks with the least effort.</p>
         </div>
         <label className={`check-pill ${includeAlmost ? 'checked' : ''}`} style={{ height: 36 }}>
           <input type="checkbox" checked={includeAlmost} onChange={(e) => setIncludeAlmost(e.target.checked)} />Include &ldquo;Almost Eligible&rdquo; items

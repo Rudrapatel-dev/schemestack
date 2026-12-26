@@ -12,7 +12,6 @@ import {
   X,
 } from 'lucide-react';
 import { DOCUMENTS_CATALOG } from '../data/documents.js';
-import { extractTextFromFile } from '../engine/documentReader.js';
 import { evaluateOpportunity } from '../engine/eligibility.js';
 import { draftToOpportunity } from '../engine/parser.js';
 import {
@@ -87,6 +86,8 @@ export function DocUploadCard({
 
     setLoading(true);
     try {
+      // Lazy-load pdfjs-dist only when a user uploads a file so initial page load stays fast
+      const { extractTextFromFile } = await import('../engine/documentReader.js');
       const { text, pageCount } = await extractTextFromFile(file);
       const result = summarizeUploadedDocument(text, file.name, pageCount);
       setSummary(result);
@@ -204,7 +205,7 @@ export function DocUploadCard({
               onClick={handleSample}
             >
               <Sparkles size={13} />
-              Try sample PDF
+              Try example notice
             </button>
           </div>
         </div>

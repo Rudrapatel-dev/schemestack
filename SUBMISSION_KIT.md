@@ -14,7 +14,7 @@
   - **RFC 5545 `.ics` Calendar Export** (7-day & 2-day reminders).
   - **Link Freshness Radar** (`npm run verify:links` + weekly GitHub Actions SHA-256 content-hash check).
 - **How to Try It:** Open the live link (zero login, zero API key) → switch the 4 demo profiles → inspect **Proof** & **Rule AST** → tick docs in **Document Plan** → test **Rule Check** → view **Link Radar** → export `.ics` in **Calendar**.
-- **Built With:** React 19, TypeScript, Vite 6, Lucide Icons, Node.js test runner (`node --test`). Google Fonts (Inter, Plus Jakarta Sans, JetBrains Mono).
+- **Built With:** React 19, TypeScript, Vite 6, Lucide Icons, `pdfjs-dist` (local PDF text extraction), Node.js test runner (`node --test`). Google Fonts (Inter, Plus Jakarta Sans, JetBrains Mono).
 
 ## 2. 3-Minute Demo Video Outline
 - 0:00–0:20 Problem (fragmented portals + piecemeal AI answers)
