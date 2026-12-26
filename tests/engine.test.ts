@@ -5,6 +5,7 @@ import { OPPORTUNITIES } from '../src/data/opportunities.js';
 import { DEMO_PERSONAS } from '../src/data/personas.js';
 import verificationJson from '../src/data/verification.json' with { type: 'json' };
 import { evaluateAllOpportunities, evaluateOpportunity } from '../src/engine/eligibility.js';
+import { computeEligibleBreakdown, getVisibleResults } from '../src/engine/filter.js';
 import { generateIcsCalendar } from '../src/engine/ics.js';
 import { buildDocumentPlan } from '../src/engine/optimizer.js';
 import { draftToOpportunity, parseCircularText } from '../src/engine/parser.js';
@@ -86,4 +87,48 @@ Last date: 28 February 2027.`);
   const opp = draftToOpportunity(draft, 'https://scholarships.gov.in');
   assert.equal(evaluateOpportunity(opp, DEMO_PERSONAS[0].profile).status, 'eligible');
   assert.equal(evaluateOpportunity(opp, DEMO_PERSONAS[1].profile).status, 'not_eligible');
+});
+
+test('filter parity: tab counts always equal rendered card count across every persona, category, tab, and search', () => {
+  const categories = ['all', 'scholarship_govt', 'govt_scheme', 'scholarship_private', 'student_perk'] as const;
+  const tabs = ['eligible', 'almost', 'saved', 'all'] as const;
+  const searches = ['', 'aicte', 'azure', 'nonexistent-xyz'];
+  const savedIds = new Set(['aicte-pragati', 'github-student-pack']);
+
+  for (const persona of DEMO_PERSONAS) {
+    const allResults = evaluateAllOpportunities(OPPORTUNITIES, persona.profile, new Set(persona.ownedDocs));
+    const summary = summarizePortfolioValue(allResults);
+    const breakdown = computeEligibleBreakdown(allResults);
+    const breakdownSum =
+      breakdown.scholarship_govt +
+      breakdown.govt_scheme +
+      breakdown.scholarship_private +
+      breakdown.student_perk;
+
+    assert.equal(
+      breakdownSum,
+      summary.eligibleCount,
+      `Breakdown sum mismatch for ${persona.id}`,
+    );
+
+    for (const categoryFilter of categories) {
+      for (const searchQuery of searches) {
+        for (const matchFilter of tabs) {
+          const { tabCounts, visibleResults } = getVisibleResults(allResults, {
+            matchFilter,
+            categoryFilter,
+            searchQuery,
+            sortBy: 'value',
+            savedIds,
+          });
+
+          assert.equal(
+            visibleResults.length,
+            tabCounts[matchFilter],
+            `Count mismatch for ${persona.id} cat=${categoryFilter} q="${searchQuery}" tab=${matchFilter}`,
+          );
+        }
+      }
+    }
+  }
 });

@@ -55,7 +55,7 @@ export function ProfileBar({ profile, activePersonaId, onChange, onSelectPersona
           <label htmlFor="prof-degree">Degree &amp; Year</label>
           <div style={{ display: 'flex', gap: 6 }}>
             <select id="prof-degree" value={profile.degree} onChange={(e) => onChange({ ...profile, degree: e.target.value as DegreeLevel })} style={{ flex: 1, minWidth: 0 }}>
-              <option value="ug">UG (B.Tech/BE)</option><option value="diploma">Diploma</option><option value="pg">PG (M.Tech/MS)</option>
+              <option value="ug">UG / B.Tech</option><option value="diploma">Diploma</option><option value="pg">PG / M.Tech</option>
             </select>
             <select aria-label="Year of study" value={profile.year} onChange={(e) => onChange({ ...profile, year: Number(e.target.value) as 1 | 2 | 3 | 4 })} style={{ width: 64 }}>
               <option value={1}>Y1</option><option value={2}>Y2</option><option value={3}>Y3</option><option value={4}>Y4</option>
