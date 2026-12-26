@@ -1,0 +1,31 @@
+name: Link Freshness Radar
+
+on:
+  schedule:
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run official source verification script
+        run: node scripts/verify-links.mjs
+      - name: Commit updated verification snapshot if changed
+        run: |
+          if git diff --quiet src/data/verification.json; then
+            echo "No snapshot changes."
+          else
+            git config user.name "schemestack-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add src/data/verification.json
+            git commit -m "chore(radar): update automated link verification snapshot"
+            git push
+          fi

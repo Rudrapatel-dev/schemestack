@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SchemeStack — SyntaxHacks 2026 Pitch Deck</title>
+    <style>
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --border: #e3e7ee;
+        --ink: #0f172a;
+        --ink-2: #475569;
+        --ink-3: #64748b;
+        --accent: #312e81;
+        --accent-soft: #eef2ff;
+        --emerald: #047857;
+        --emerald-soft: #ecfdf5;
+        --amber: #b45309;
+        --amber-soft: #fffbeb;
+      }
+
+      body {
+        background: #1e293b;
+        font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--ink);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .slide {
+        width: 13.333in;
+        height: 7.5in;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+        padding: 0.65in 0.8in 0.6in;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        margin: 0 auto 24px;
+      }
+
+      @media print {
+        body {
+          background: transparent;
+        }
+        .slide {
+          margin: 0;
+          box-shadow: none;
+        }
+      }
+
+      .slide.cover {
+        background: linear-gradient(135deg, #0f172a 0%, #312e81 58%, #047857 100%);
+        color: #fff;
+      }
+
+      .kicker {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 12px;
+      }
+
+      .cover .kicker {
+        color: #a7f3d0;
+      }
+
+      h1 {
+        font-size: 62px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        margin-bottom: 18px;
+      }
+
+      h2 {
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        margin-bottom: 14px;
+      }
+
+      .subtitle {
+        font-size: 22px;
+        line-height: 1.45;
+        color: var(--ink-2);
+        max-width: 920px;
+      }
+
+      .cover .subtitle {
+        color: #e2e8f0;
+      }
+
+      .logo-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        display: grid;
+        place-items: center;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .pill-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+
+      .pill {
+        padding: 9px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 18px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-top: 18px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 26px 26px;
+      }
+
+      .card.accent {
+        border-top: 5px solid var(--accent);
+      }
+
+      .card.emerald {
+        border-top: 5px solid var(--emerald);
+      }
+
+      .card.amber {
+        border-top: 5px solid var(--amber);
+      }
+
+      .card h3 {
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .card p,
+      .card li {
+        font-size: 16px;
+        line-height: 1.52;
+        color: var(--ink-2);
+      }
+
+      .card ul {
+        padding-left: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .big-stat {
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--accent);
+        line-height: 1.05;
+        margin-bottom: 8px;
+      }
+
+      .big-stat.emerald {
+        color: var(--emerald);
+      }
+
+      .big-stat.amber {
+        color: var(--amber);
+      }
+
+      .flow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 22px;
+      }
+
+      .flow-box {
+        flex: 1;
+        background: var(--surface);
+        border: 1.5px solid #c7d2fe;
+        border-radius: 14px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+
+      .flow-box strong {
+        display: block;
+        font-size: 16px;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .flow-box span {
+        font-size: 13px;
+        color: var(--ink-2);
+        line-height: 1.4;
+      }
+
+      .flow-arrow {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--accent);
+      }
+
+      .code-chip {
+        display: inline-block;
+        font-family: Consolas, monospace;
+        font-size: 13px;
+        background: #0f172a;
+        color: #a7f3d0;
+        padding: 4px 10px;
+        border-radius: 6px;
+        margin-top: 8px;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--ink-3);
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+      }
+
+      .cover .footer {
+        border-top-color: rgba(255, 255, 255, 0.2);
+        color: #cbd5e1;
+      }
+
+      .badge {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+      }
+
+      .badge.e {
+        background: var(--emerald-soft);
+        color: var(--emerald);
+      }
+
+      .badge.a {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .badge.m {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- SLIDE 1: COVER -->
+    <section class="slide cover">
+      <div class="logo-row">
+        <div class="logo-box">S</div>
+        <div>
+          <div style="font-size: 20px; font-weight: 800">SchemeStack</div>
+          <div style="font-size: 13px; color: #cbd5e1">SyntaxHacks 2026 &bull; Devpost Submission</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="kicker">India Student Eligibility &amp; Perk Engine</div>
+        <h1>Stop leaving scholarships,<br />schemes &amp; perks unclaimed.</h1>
+        <p class="subtitle">
+          One deterministic engine unifying Indian government schemes, scholarships, and free
+          engineering perks &mdash; with a minimum-effort document optimizer, zero-API circular rule
+          checker, and live link-freshness radar.
+        </p>
+        <div class="pill-row">
+          <span class="pill">Zero Login Required</span>
+          <span class="pill">Zero API Keys</span>
+          <span class="pill">29 Verified Real Portals</span>
+          <span class="pill">100% Client-Side Privacy</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Built fresh during SyntaxHacks 2026</span>
+        <span>Slide 1 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM -->
+    <section class="slide">
+      <div>
+        <div class="kicker">The Real Problem</div>
+        <h2>Students lose value to fragmentation, not lack of schemes.</h2>
+        <p class="subtitle">
+          Indian college &amp; engineering students bounce between NSP, state DBT portals, CSR sites,
+          and AI chats &mdash; getting piecemeal, outdated answers with zero eligibility proof.
+        </p>
+
+        <div class="grid-3">
+          <div class="card accent">
+            <h3>Scattered Silos</h3>
+            <p>
+              <strong>myScheme</strong> skips dev perks. <strong>Buddy4Study</strong> focuses on CSR
+              scholarships &amp; loans. <strong>GitHub Pack</strong> ignores Indian govt schemes.
+              Nobody connects all three.
+            </p>
+          </div>
+          <div class="card amber">
+            <h3>Hidden Eligibility Traps</h3>
+            <p>
+              Income caps, 80th percentile rules, and non-stackable clauses live buried inside
+              multi-page PDF circulars. AI chatbots routinely hallucinate cutoffs and deadlines.
+            </p>
+          </div>
+          <div class="card emerald">
+            <h3>Paperwork Overwhelm</h3>
+            <p>
+              Students abandon applications because every portal asks for overlapping documents
+              (income cert, bonafide, domicile, DBT-seeded bank) with no clear priority order.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SchemeStack &bull; Problem Statement</span>
+        <span>Slide 2 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION -->
+    <section class="slide">
+      <div>
+        <div class="kicker">The Solution</div>
+        <h2>One profile in &rarr; verified matches &amp; proof out.</h2>
+        <p class="subtitle">
+          Judges and students see exact results in under 30 seconds using 4 one-click demo personas
+          or custom inputs &mdash; no account signup or API key needed.
+        </p>
+
+        <div class="grid-3">
+          <div class="card emerald">
+            <div class="big-stat emerald">29</div>
+            <h3>Curated Real Programs</h3>
+            <p>
+              Central &amp; state DBT schemes (NSP/AICTE, MahaDBT, KA SSP, WB SVMCM, UP, TS ePASS,
+              Digital Gujarat), CSR scholarships (Reliance, HDFC, Siemens/FFE, ONGC), and free dev
+              perks (GitHub Pack, Azure, JetBrains, Figma, Autodesk, Notion, AWS, MongoDB).
+            </p>
+          </div>
+          <div class="card accent">
+            <div class="big-stat">100%</div>
+            <h3>Explainable Rule Proof</h3>
+            <p>
+              Splits every opportunity into <strong>Eligible</strong>, <strong>Almost</strong>, or
+              <strong>Not Eligible</strong> with official citations and an inspectable Rule AST JSON
+              drawer. Blank income/marks never falsely disqualify a student.
+            </p>
+          </div>
+          <div class="card amber">
+            <div class="big-stat amber">Honest</div>
+            <h3>Non-Stacking Cash Math</h3>
+            <p>
+              Detects mutually exclusive central scholarships (e.g., AICTE Pragati &amp; PM-USP
+              CSSS) to show a <strong>Realistic Cash Ceiling</strong>. Keeps loan subsidies and USD
+              perk estimates strictly separate from cash grants.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SchemeStack &bull; Solution Overview</span>
+        <span>Slide 3 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SECRET SAUCE / ORIGINALITY -->
+    <section class="slide">
+      <div>
+        <div class="kicker">Originality &mdash; Real Hard Parts</div>
+        <h2>Not a link directory. Three real engineering engines.</h2>
+
+        <div class="grid-3" style="margin-top: 24px">
+          <div class="card accent">
+            <span class="badge a">Hook 1 &bull; Optimizer</span>
+            <h3>Document Unlock Plan</h3>
+            <ul>
+              <li>Greedy weighted set-cover algorithm damped by bureaucratic effort (1&ndash;5).</li>
+              <li>Ranks the exact next document unlocking the highest &#8377; + perk value.</li>
+              <li>Live SVG cumulative unlock curve synced to your local document wallet.</li>
+            </ul>
+          </div>
+          <div class="card emerald">
+            <span class="badge e">Bonus &bull; Zero-API Parser</span>
+            <h3>Circular Rule Checker</h3>
+            <ul>
+              <li>Paste any messy notice or PDF paragraph directly in the browser.</li>
+              <li>Extracts income caps, marks cutoffs, state/gender/category rules &amp; deadlines.</li>
+              <li>Attaches exact matching quotes, tests live against your profile, and saves locally.</li>
+            </ul>
+          </div>
+          <div class="card amber">
+            <span class="badge m">Hook 3 &bull; Trust Engine</span>
+            <h3>Link Freshness Radar</h3>
+            <ul>
+              <li>Node.js CLI + weekly GitHub Actions workflow checks every official URL.</li>
+              <li>Logs HTTP status, redirects, latency, and SHA-256 content hashes for diffs.</li>
+              <li>Honestly labels 403/TLS govt portals as <em>Protected</em> &mdash; never fakes green.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 20px; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center;">
+          <div style="font-size: 16px; color: var(--ink-2)">
+            <strong>Plus:</strong> 1-click RFC 5545 <code style="font-family: Consolas, monospace; color: var(--accent)">.ics</code> deadline export with automatic 7-day &amp; 2-day calendar reminders.
+          </div>
+          <span style="font-size: 14px; font-weight: 700; color: var(--emerald)">Works Offline After Load</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SchemeStack &bull; Core Innovations</span>
+        <span>Slide 4 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: ARCHITECTURE -->
+    <section class="slide">
+      <div>
+        <div class="kicker">Architecture &amp; Engineering Quality</div>
+        <h2>Clean, typed, tested, and zero-infrastructure.</h2>
+
+        <div class="flow">
+          <div class="flow-box">
+            <strong>Profile &amp; Wallet</strong>
+            <span>Stored privately in browser localStorage. Zero data sent out.</span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box">
+            <strong>Rule Engine + Parser</strong>
+            <span>Typed rule AST evaluator + zero-API circular text extractor.</span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box">
+            <strong>Optimizer &amp; Value</strong>
+            <span>Greedy set-cover doc plan + non-stackable cash deduplication.</span>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-box">
+            <strong>UI + .ics Export</strong>
+            <span>React 19 + Vite SPA + RFC 5545 calendar generator.</span>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 24px">
+          <div class="card accent">
+            <h3>Stack &amp; Automation</h3>
+            <ul>
+              <li><strong>Frontend:</strong> React 19, TypeScript (strict), Vite 6, Lucide Icons.</li>
+              <li><strong>Testing:</strong> 8/8 passing unit tests via Node&rsquo;s built-in <code style="font-family: Consolas, monospace">node --test</code> runner.</li>
+              <li><strong>CI/CD:</strong> GitHub Actions runs typecheck, tests, build, and weekly <code style="font-family: Consolas, monospace">verify:links</code> cron.</li>
+            </ul>
+            <span class="code-chip">npm run typecheck &amp;&amp; npm test &amp;&amp; npm run build</span>
+          </div>
+          <div class="card emerald">
+            <h3>Key Design Trade-offs</h3>
+            <ul>
+              <li><strong>Deterministic &gt; LLM wrapper:</strong> Exact thresholds, instant load, zero API-key failure risk for judges.</li>
+              <li><strong>Privacy by default:</strong> Sensitive student income &amp; category fields stay 100% client-side.</li>
+              <li><strong>Bundle size:</strong> Production JS is only ~107 kB gzipped for fast mobile load across India.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>SchemeStack &bull; Technical Architecture</span>
+        <span>Slide 5 / 6</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: TRY IT & ROADMAP -->
+    <section class="slide">
+      <div>
+        <div class="kicker">Live Demo &amp; What&rsquo;s Next</div>
+        <h2>Ready to try in 30 seconds. Built to scale further.</h2>
+
+        <div class="grid-2" style="margin-top: 22px">
+          <div class="card emerald">
+            <h3>Judge Quick-Start Path</h3>
+            <ul>
+              <li><strong>1.</strong> Switch the 4 demo personas on <em>Match</em>.</li>
+              <li><strong>2.</strong> Open <em>Proof</em> &rarr; toggle <em>Inspect rule AST</em>.</li>
+              <li><strong>3.</strong> Tick documents in <em>Document Plan</em> to watch the unlock curve jump.</li>
+              <li><strong>4.</strong> Test the live circular extractor in <em>Rule Check</em>.</li>
+              <li><strong>5.</strong> Inspect real HTTP checks &amp; SHA-256 hashes in <em>Link Radar</em>.</li>
+            </ul>
+          </div>
+          <div class="card accent">
+            <h3>Phase 2 Roadmap</h3>
+            <ul>
+              <li><strong>PDF Circular Upload:</strong> Client-side PDF text extraction straight into the Rule Checker.</li>
+              <li><strong>All-India Coverage:</strong> Expand from 8 major state portals to all 28 states &amp; 8 UTs.</li>
+              <li><strong>Regional Languages:</strong> Hindi, Marathi, Tamil, Telugu &amp; Bengali circular support.</li>
+              <li><strong>Change-Diff Alerts:</strong> Side-by-side text diff emails when an official portal edits a deadline.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px; background: #0f172a; color: #fff; text-align: center; padding: 24px;">
+          <div style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em">
+            SchemeStack &mdash; Built for SyntaxHacks 2026
+          </div>
+          <div style="font-size: 14px; color: #cbd5e1; margin-top: 6px">
+            Public GitHub Repository &bull; Live Vercel Deployment &bull; Demo Video (&le; 3 min)
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Disclaimer: Confirm final scholarship terms on official portals</span>
+        <span>Slide 6 / 6</span>
+      </div>
+    </section>
+  </body>
+</html>
