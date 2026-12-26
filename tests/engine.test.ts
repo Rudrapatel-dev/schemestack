@@ -9,6 +9,7 @@ import { computeEligibleBreakdown, getVisibleResults } from '../src/engine/filte
 import { generateIcsCalendar } from '../src/engine/ics.js';
 import { buildDocumentPlan } from '../src/engine/optimizer.js';
 import { draftToOpportunity, parseCircularText } from '../src/engine/parser.js';
+import { formatSummaryAsText, summarizeUploadedDocument } from '../src/engine/summarizer.js';
 import { summarizePortfolioValue } from '../src/engine/value.js';
 import type { DocumentId } from '../src/types/domain.js';
 
@@ -131,4 +132,27 @@ test('filter parity: tab counts always equal rendered card count across every pe
       }
     }
   }
+});
+
+test('document summarizer extracts only application-essential facts, URLs, docs, and warnings', () => {
+  const sample = `AICTE Pragati Scholarship Notice 2026-27
+Page 1 of 4
+Open exclusively to girl students admitted to first-year B.Tech in an AICTE-approved institution.
+Annual family income shall not exceed ₹8 lakh.
+Scholarship grant of ₹50,000 per annum via Direct Benefit Transfer (DBT).
+Required documents: Income certificate, bonafide certificate, Class 12 marksheet, and Aadhaar-seeded bank passbook.
+Apply online at https://scholarships.gov.in before 31 January 2027.
+Applicants must not be receiving any other Central or State scholarship concurrently.`;
+
+  const summary = summarizeUploadedDocument(sample, 'notice.pdf', 4);
+  assert.equal(summary.amountLabel, '₹50,000');
+  assert.equal(summary.deadlineLabel, '2027-01-31');
+  assert.ok(summary.portalUrls.includes('https://scholarships.gov.in'));
+  assert.ok(summary.requiredDocuments.includes('income_cert'));
+  assert.ok(summary.requiredDocuments.includes('bonafide'));
+  assert.ok(summary.requiredDocuments.includes('aadhaar_bank'));
+  assert.ok(summary.actionSteps.some((s) => /apply online/i.test(s)));
+  assert.ok(summary.importantWarnings.some((w) => /concurrently|other/i.test(w)));
+  assert.ok(!summary.eligibilityPoints.some((p) => /^page 1 of 4$/i.test(p)));
+  assert.ok(formatSummaryAsText(summary).includes('₹50,000'));
 });

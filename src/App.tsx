@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, Calendar, Compass, FileCheck2, FileSearch, Layers, Search, ShieldCheck } from 'lucide-react';
 import { CalendarView } from './components/CalendarView.js';
 import { DocumentPlanView } from './components/DocumentPlanView.js';
+import { DocUploadCard } from './components/DocUploadCard.js';
 import { OpportunityCard } from './components/OpportunityCard.js';
 import { OpportunityDrawer } from './components/OpportunityDrawer.js';
 import { ProfileBar } from './components/ProfileBar.js';
@@ -136,6 +137,15 @@ export function App() {
               <div><h1>Know what you&rsquo;re leaving on the table.</h1><p>Deterministic eligibility checks across Indian government schemes, scholarships, and free engineering perks — with rule citations, document bundling, and live link verification.</p></div>
               <button type="button" className="btn btn-primary" onClick={() => setTab('plan')}><FileCheck2 size={15} />Open Document Plan</button>
             </div>
+            <DocUploadCard
+              profile={profile}
+              ownedDocs={ownedDocs}
+              onToggleDoc={handleToggleDoc}
+              onAddCustom={(opp) => {
+                setCustomOpportunities((p) => [opp, ...p]);
+                setSavedIds((p) => new Set(p).add(opp.id));
+              }}
+            />
             <ProfileBar
               profile={profile}
               activePersonaId={activePersonaId}

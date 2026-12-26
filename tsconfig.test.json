@@ -11,5 +11,6 @@
     "resolveJsonModule": true,
     "noEmitOnError": true
   },
-  "include": ["src/types/**/*.ts", "src/engine/**/*.ts", "src/data/**/*.ts", "tests/**/*.ts"]
+  "include": ["src/types/**/*.ts", "src/engine/**/*.ts", "src/data/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["src/engine/documentReader.ts"]
 }
