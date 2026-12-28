@@ -1,7 +1,5 @@
 # SchemeStack — Verified Eligibility & Student Perk Engine for India
 
-> Built fresh for **SyntaxHacks 2026** (Devpost). Zero login, zero external API keys, 100% client-side deterministic rule evaluation paired with an automated link-freshness radar.
-
 **SchemeStack** helps Indian college and engineering students stop hunting across 10 different websites and fragmented AI chats to figure out what money, government schemes, and free software perks they actually qualify for.
 
 1. **Deterministic Eligibility Engine (`src/engine/eligibility.ts`)** — Evaluates a structured rule AST against a student profile and returns **Eligible / Almost / Not Eligible** with source citations and a live JSON Rule Inspector.
@@ -20,9 +18,4 @@ npm run build        # Production build to dist/
 npm run verify:links # Live HTTP & SHA-256 content-hash check
 ```
 
-## Documentation & Pitch Deck
-- [SUBMISSION_KIT.md](SUBMISSION_KIT.md) — Copy-paste Devpost description, 3-minute demo script, and deploy commands.
-- [docs/pitch-deck.html](docs/pitch-deck.html) — 6-slide widescreen pitch deck (open in browser and press `Ctrl+P` → Save as PDF).
-
-## Attribution & Disclaimer
 Built with `react`, `react-dom`, `lucide-react`, `pdfjs-dist`, `vite`, and `typescript`. Fonts via Google Fonts (Inter, Plus Jakarta Sans, JetBrains Mono). Rules summarize publicly documented criteria from official portals (NSP, AICTE, UGC, state DBT portals, CSR foundations, and official student developer programs). Always confirm final dates and terms on the linked official portal.
