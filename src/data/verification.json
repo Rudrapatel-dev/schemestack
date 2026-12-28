@@ -1,90 +1,90 @@
 {
-  "generatedAt": "2026-12-26T16:40:29.127Z",
-  "runner": "local-node-cli",
+  "generatedAt": "2026-12-28T12:08:25.499Z",
+  "runner": "github-actions",
   "records": {
     "aicte-pragati": {
       "opportunityId": "aicte-pragati",
       "url": "https://scholarships.gov.in",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://scholarships.gov.in/",
-      "latencyMs": 607,
-      "contentHash": "66849297fd54130b",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:15.859Z",
-      "note": "HTTP 200 reachable in 607ms."
+      "latencyMs": 1391,
+      "contentHash": "eab6247b72f96bef",
+      "previousHash": "66849297fd54130b",
+      "checkedAt": "2026-12-28T12:08:11.064Z",
+      "note": "Content hash changed (66849297fd54130b → eab6247b72f96bef). Re-check eligibility rules & deadline."
     },
     "aicte-saksham": {
       "opportunityId": "aicte-saksham",
       "url": "https://scholarships.gov.in",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://scholarships.gov.in/",
-      "latencyMs": 822,
-      "contentHash": "66849297fd54130b",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:15.892Z",
-      "note": "HTTP 200 reachable in 822ms."
+      "latencyMs": 1324,
+      "contentHash": "eab6247b72f96bef",
+      "previousHash": "66849297fd54130b",
+      "checkedAt": "2026-12-28T12:08:11.111Z",
+      "note": "Content hash changed (66849297fd54130b → eab6247b72f96bef). Re-check eligibility rules & deadline."
     },
     "aicte-swanath": {
       "opportunityId": "aicte-swanath",
       "url": "https://scholarships.gov.in",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://scholarships.gov.in/",
-      "latencyMs": 816,
-      "contentHash": "66849297fd54130b",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:15.893Z",
-      "note": "HTTP 200 reachable in 816ms."
+      "latencyMs": 1925,
+      "contentHash": "eab6247b72f96bef",
+      "previousHash": "66849297fd54130b",
+      "checkedAt": "2026-12-28T12:08:11.112Z",
+      "note": "Content hash changed (66849297fd54130b → eab6247b72f96bef). Re-check eligibility rules & deadline."
     },
     "pm-usp-csss": {
       "opportunityId": "pm-usp-csss",
       "url": "https://scholarships.gov.in",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://scholarships.gov.in/",
-      "latencyMs": 821,
-      "contentHash": "66849297fd54130b",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:15.893Z",
-      "note": "HTTP 200 reachable in 821ms."
+      "latencyMs": 1904,
+      "contentHash": "eab6247b72f96bef",
+      "previousHash": "66849297fd54130b",
+      "checkedAt": "2026-12-28T12:08:11.113Z",
+      "note": "Content hash changed (66849297fd54130b → eab6247b72f96bef). Re-check eligibility rules & deadline."
     },
     "ishan-uday-ner": {
       "opportunityId": "ishan-uday-ner",
       "url": "https://www.ugc.gov.in",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://www.ugc.gov.in/",
-      "latencyMs": 1012,
-      "contentHash": "1ad772919d007ebb",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:15.893Z",
-      "note": "HTTP 200 reachable in 1012ms."
+      "latencyMs": 2895,
+      "contentHash": "0bb94fa6c7ff6afb",
+      "previousHash": "1ad772919d007ebb",
+      "checkedAt": "2026-12-28T12:08:11.114Z",
+      "note": "Content hash changed (1ad772919d007ebb → 0bb94fa6c7ff6afb). Re-check eligibility rules & deadline."
     },
     "mahadbt-postmatric": {
       "opportunityId": "mahadbt-postmatric",
       "url": "https://mahadbt.maharashtra.gov.in",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://mahadbt.maharashtra.gov.in/",
-      "latencyMs": 233,
-      "contentHash": "a1b1d139be9680da",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:16.691Z",
-      "note": "HTTP 200 reachable in 233ms."
+      "latencyMs": 1448,
+      "contentHash": "ff681db19f1cedd4",
+      "previousHash": "a1b1d139be9680da",
+      "checkedAt": "2026-12-28T12:08:12.787Z",
+      "note": "Content hash changed (a1b1d139be9680da → ff681db19f1cedd4). Re-check eligibility rules & deadline."
     },
     "karnataka-ssp": {
       "opportunityId": "karnataka-ssp",
       "url": "https://ssp.karnataka.gov.in",
-      "status": "verified",
-      "httpCode": 200,
-      "finalUrl": "https://ssp.karnataka.gov.in/",
-      "latencyMs": 403,
+      "status": "protected",
+      "httpCode": null,
+      "finalUrl": null,
+      "latencyMs": 10000,
       "contentHash": "0b789948bb1d9b43",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:16.931Z",
-      "note": "HTTP 200 reachable in 403ms."
+      "previousHash": "0b789948bb1d9b43",
+      "checkedAt": "2026-12-28T12:08:12.811Z",
+      "note": "TLS/network restriction (This operation was aborted). Portal may still open normally in browsers."
     },
     "wb-svmcm": {
       "opportunityId": "wb-svmcm",
@@ -92,10 +92,10 @@
       "status": "protected",
       "httpCode": null,
       "finalUrl": null,
-      "latencyMs": 10014,
+      "latencyMs": 10000,
       "contentHash": null,
       "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:16.934Z",
+      "checkedAt": "2026-12-28T12:08:13.360Z",
       "note": "TLS/network restriction (This operation was aborted). Portal may still open normally in browsers."
     },
     "up-scholarship": {
@@ -104,47 +104,47 @@
       "status": "protected",
       "httpCode": null,
       "finalUrl": null,
-      "latencyMs": 293,
+      "latencyMs": 10000,
       "contentHash": null,
       "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:16.936Z",
-      "note": "TLS/network restriction (fetch failed C4510000:error:0A000152:SSL routines:final_renegotiate:unsafe legacy renegotiation disa). Portal may still open normally in browsers."
+      "checkedAt": "2026-12-28T12:08:13.401Z",
+      "note": "TLS/network restriction (This operation was aborted). Portal may still open normally in browsers."
     },
     "ts-epass": {
       "opportunityId": "ts-epass",
       "url": "https://telanganaepass.cgg.gov.in/",
-      "status": "verified",
-      "httpCode": 200,
+      "status": "protected",
+      "httpCode": 403,
       "finalUrl": "https://telanganaepass.cgg.gov.in/",
-      "latencyMs": 589,
+      "latencyMs": 350,
       "contentHash": "974402ddddffa8c0",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:16.943Z",
-      "note": "HTTP 200 reachable in 589ms."
+      "previousHash": "974402ddddffa8c0",
+      "checkedAt": "2026-12-28T12:08:14.242Z",
+      "note": "HTTP 403 — server returned bot-protection / rate-limit challenge."
     },
     "digital-gujarat": {
       "opportunityId": "digital-gujarat",
       "url": "https://www.digitalgujarat.gov.in",
-      "status": "verified",
-      "httpCode": 200,
-      "finalUrl": "https://www.digitalgujarat.gov.in/",
-      "latencyMs": 858,
+      "status": "protected",
+      "httpCode": null,
+      "finalUrl": null,
+      "latencyMs": 563,
       "contentHash": "c2328c3ec6c835c0",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:16.960Z",
-      "note": "HTTP 200 reachable in 858ms."
+      "previousHash": "c2328c3ec6c835c0",
+      "checkedAt": "2026-12-28T12:08:14.592Z",
+      "note": "TLS/network restriction (fetch failed). Portal may still open normally in browsers."
     },
     "pm-vidyalaxmi": {
       "opportunityId": "pm-vidyalaxmi",
       "url": "https://pmvidyalaxmi.co.in",
-      "status": "verified",
-      "httpCode": 200,
-      "finalUrl": "https://pmvidyalaxmi.co.in/",
-      "latencyMs": 1235,
+      "status": "protected",
+      "httpCode": null,
+      "finalUrl": null,
+      "latencyMs": 10000,
       "contentHash": "6622ad4031572023",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:17.229Z",
-      "note": "HTTP 200 reachable in 1235ms."
+      "previousHash": "6622ad4031572023",
+      "checkedAt": "2026-12-28T12:08:14.704Z",
+      "note": "TLS/network restriction (This operation was aborted). Portal may still open normally in browsers."
     },
     "nptel-fee-waiver": {
       "opportunityId": "nptel-fee-waiver",
@@ -152,23 +152,23 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://nptel.ac.in/",
-      "latencyMs": 153,
+      "latencyMs": 1194,
       "contentHash": "61edf66f8ae6ff71",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:17.533Z",
-      "note": "HTTP 200 reachable in 153ms."
+      "previousHash": "61edf66f8ae6ff71",
+      "checkedAt": "2026-12-28T12:08:15.155Z",
+      "note": "HTTP 200 reachable in 1194ms."
     },
     "aicte-internship-portal": {
       "opportunityId": "aicte-internship-portal",
       "url": "https://internship.aicte-india.org",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://internship.aicte-india.org/",
-      "latencyMs": 247,
-      "contentHash": "404985c120d11abc",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:17.658Z",
-      "note": "HTTP 200 reachable in 247ms."
+      "latencyMs": 1583,
+      "contentHash": "1e1aa589138aef12",
+      "previousHash": "404985c120d11abc",
+      "checkedAt": "2026-12-28T12:08:16.375Z",
+      "note": "Content hash changed (404985c120d11abc → 1e1aa589138aef12). Re-check eligibility rules & deadline."
     },
     "reliance-ug": {
       "opportunityId": "reliance-ug",
@@ -176,11 +176,11 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://scholarships.reliancefoundation.org/",
-      "latencyMs": 537,
+      "latencyMs": 1432,
       "contentHash": "a7119be4ad4e34a7",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:17.716Z",
-      "note": "HTTP 200 reachable in 537ms."
+      "previousHash": "a7119be4ad4e34a7",
+      "checkedAt": "2026-12-28T12:08:18.275Z",
+      "note": "HTTP 200 reachable in 1432ms."
     },
     "hdfc-parivartan-ecss": {
       "opportunityId": "hdfc-parivartan-ecss",
@@ -188,11 +188,11 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://www.parivartanecss.com/",
-      "latencyMs": 504,
+      "latencyMs": 1049,
       "contentHash": "f931a9af08d78542",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:17.844Z",
-      "note": "HTTP 200 reachable in 504ms."
+      "previousHash": "f931a9af08d78542",
+      "checkedAt": "2026-12-28T12:08:19.708Z",
+      "note": "HTTP 200 reachable in 1049ms."
     },
     "siemens-ffe": {
       "opportunityId": "siemens-ffe",
@@ -200,11 +200,11 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://ffe.org/",
-      "latencyMs": 1130,
+      "latencyMs": 1460,
       "contentHash": "e10d3e2606f81ff2",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:17.989Z",
-      "note": "HTTP 200 reachable in 1130ms."
+      "previousHash": "e10d3e2606f81ff2",
+      "checkedAt": "2026-12-28T12:08:20.994Z",
+      "note": "HTTP 200 reachable in 1460ms."
     },
     "ffe-ug-eng": {
       "opportunityId": "ffe-ug-eng",
@@ -212,47 +212,47 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://ffe.org/scholarships/",
-      "latencyMs": 1374,
+      "latencyMs": 1935,
       "contentHash": "f3dd6e274d7a0b81",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:18.254Z",
-      "note": "HTTP 200 reachable in 1374ms."
+      "previousHash": "f3dd6e274d7a0b81",
+      "checkedAt": "2026-12-28T12:08:22.697Z",
+      "note": "HTTP 200 reachable in 1935ms."
     },
     "ongc-scholarship": {
       "opportunityId": "ongc-scholarship",
       "url": "https://ongcscholar.org",
-      "status": "verified",
-      "httpCode": 200,
-      "finalUrl": "https://ongcscholar.org/",
-      "latencyMs": 890,
+      "status": "protected",
+      "httpCode": null,
+      "finalUrl": null,
+      "latencyMs": 531,
       "contentHash": "867d90266bdfddeb",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:18.373Z",
-      "note": "HTTP 200 reachable in 890ms."
+      "previousHash": "867d90266bdfddeb",
+      "checkedAt": "2026-12-28T12:08:22.812Z",
+      "note": "TLS/network restriction (fetch failed Hostname/IP does not match certificate's altnames: Host: ongcscholar.org. is not in the). Portal may still open normally in browsers."
     },
     "github-student-pack": {
       "opportunityId": "github-student-pack",
       "url": "https://education.github.com/pack",
-      "status": "verified",
+      "status": "changed",
       "httpCode": 200,
       "finalUrl": "https://education.github.com/pack",
-      "latencyMs": 2833,
-      "contentHash": "bd8ff1231a8afe8b",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:18.564Z",
-      "note": "HTTP 200 reachable in 2833ms."
+      "latencyMs": 1950,
+      "contentHash": "b5d8aaeb570e8181",
+      "previousHash": "bd8ff1231a8afe8b",
+      "checkedAt": "2026-12-28T12:08:23.343Z",
+      "note": "Content hash changed (bd8ff1231a8afe8b → b5d8aaeb570e8181). Re-check eligibility rules & deadline."
     },
     "azure-for-students": {
       "opportunityId": "azure-for-students",
       "url": "https://azure.microsoft.com/free/students",
-      "status": "protected",
-      "httpCode": null,
-      "finalUrl": null,
-      "latencyMs": 10005,
-      "contentHash": null,
+      "status": "redirected",
+      "httpCode": 200,
+      "finalUrl": "https://azure.microsoft.com/en-us/free/students",
+      "latencyMs": 548,
+      "contentHash": "0c7ea68eadc49054",
       "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:19.121Z",
-      "note": "TLS/network restriction (This operation was aborted). Portal may still open normally in browsers."
+      "checkedAt": "2026-12-28T12:08:23.360Z",
+      "note": "HTTP 200; redirected to https://azure.microsoft.com/en-us/free/students"
     },
     "jetbrains-student": {
       "opportunityId": "jetbrains-student",
@@ -260,10 +260,10 @@
       "status": "redirected",
       "httpCode": 200,
       "finalUrl": "https://www.jetbrains.com/academy/student-pack/",
-      "latencyMs": 513,
+      "latencyMs": 263,
       "contentHash": "7a9d833bc5e9db25",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:19.263Z",
+      "previousHash": "7a9d833bc5e9db25",
+      "checkedAt": "2026-12-28T12:08:23.401Z",
       "note": "HTTP 200; redirected to https://www.jetbrains.com/academy/student-pack/"
     },
     "figma-education": {
@@ -272,11 +272,11 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://www.figma.com/education/",
-      "latencyMs": 1777,
+      "latencyMs": 407,
       "contentHash": "5dc2669417f85fa9",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:19.660Z",
-      "note": "HTTP 200 reachable in 1777ms."
+      "previousHash": "5dc2669417f85fa9",
+      "checkedAt": "2026-12-28T12:08:23.665Z",
+      "note": "HTTP 200 reachable in 407ms."
     },
     "autodesk-education": {
       "opportunityId": "autodesk-education",
@@ -284,10 +284,10 @@
       "status": "protected",
       "httpCode": 403,
       "finalUrl": "https://www.autodesk.com/education",
-      "latencyMs": 186,
+      "latencyMs": 100,
       "contentHash": null,
       "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:19.783Z",
+      "checkedAt": "2026-12-28T12:08:23.924Z",
       "note": "HTTP 403 — server returned bot-protection / rate-limit challenge."
     },
     "notion-education": {
@@ -296,10 +296,10 @@
       "status": "redirected",
       "httpCode": 200,
       "finalUrl": "https://www.notion.com/product/notion-for-education",
-      "latencyMs": 595,
+      "latencyMs": 419,
       "contentHash": "b6e9f4308a8ec9d1",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:19.969Z",
+      "previousHash": "b6e9f4308a8ec9d1",
+      "checkedAt": "2026-12-28T12:08:24.024Z",
       "note": "HTTP 200; redirected to https://www.notion.com/product/notion-for-education"
     },
     "google-cloud-edu": {
@@ -308,11 +308,11 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://cloud.google.com/edu",
-      "latencyMs": 438,
+      "latencyMs": 227,
       "contentHash": "156fa3cbf90bf598",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:20.568Z",
-      "note": "HTTP 200 reachable in 438ms."
+      "previousHash": "156fa3cbf90bf598",
+      "checkedAt": "2026-12-28T12:08:24.277Z",
+      "note": "HTTP 200 reachable in 227ms."
     },
     "postman-student-expert": {
       "opportunityId": "postman-student-expert",
@@ -320,10 +320,10 @@
       "status": "redirected",
       "httpCode": 200,
       "finalUrl": "https://www.postman.com/learn/",
-      "latencyMs": 1899,
+      "latencyMs": 1039,
       "contentHash": "afd55e1886969763",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:21.857Z",
+      "previousHash": "afd55e1886969763",
+      "checkedAt": "2026-12-28T12:08:24.450Z",
       "note": "HTTP 200; redirected to https://www.postman.com/learn/"
     },
     "aws-educate": {
@@ -332,11 +332,11 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://aws.amazon.com/education/awseducate/",
-      "latencyMs": 909,
+      "latencyMs": 215,
       "contentHash": "b8930fe348f36ec3",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:22.210Z",
-      "note": "HTTP 200 reachable in 909ms."
+      "previousHash": "b8930fe348f36ec3",
+      "checkedAt": "2026-12-28T12:08:24.705Z",
+      "note": "HTTP 200 reachable in 215ms."
     },
     "mongodb-students": {
       "opportunityId": "mongodb-students",
@@ -344,11 +344,11 @@
       "status": "verified",
       "httpCode": 200,
       "finalUrl": "https://www.mongodb.com/students",
-      "latencyMs": 1244,
+      "latencyMs": 389,
       "contentHash": "1a213ceb8f3915c6",
-      "previousHash": null,
-      "checkedAt": "2026-12-26T16:40:22.308Z",
-      "note": "HTTP 200 reachable in 1244ms."
+      "previousHash": "1a213ceb8f3915c6",
+      "checkedAt": "2026-12-28T12:08:24.872Z",
+      "note": "HTTP 200 reachable in 389ms."
     }
   }
 }
